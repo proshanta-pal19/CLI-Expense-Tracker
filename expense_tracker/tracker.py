@@ -1,15 +1,19 @@
 from expense_tracker.expense import Expense
+from expense_tracker.storage import DEFAULT_FILE_PATH, load_expenses, save_expenses
 from typing import List, Dict
+from pathlib import Path
 
 class ExpenseTracker:
     """Manages a collection of expenses."""
 
-    def __init__(self) -> None:
-        self.expenses: List[Expense] = []
+    def __init__(self, file_path: Path = DEFAULT_FILE_PATH) -> None:
+        self.file_path: Path = file_path
+        self.expenses: List[Expense] = load_expenses(self.file_path)
 
     def add_expense(self, amount: float | str, category: str, description: str, date: str) -> Expense:
         expense = Expense(amount, category, description, date)
         self.expenses.append(expense)
+        save_expenses(self.expenses, self.file_path)
         return expense
 
     def get_all_expenses(self) -> List[Expense]:
