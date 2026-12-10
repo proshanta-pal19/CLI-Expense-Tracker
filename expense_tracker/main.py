@@ -49,6 +49,7 @@ def view_expenses_flow(tracker: ExpenseTracker) -> None:
 
 def parse_year_month(text: str) -> tuple[int, int]:
     """Turn '2026-12' into (2026, 12)."""
+    
     try:
         year_text, month_text = text.split("-")
         return int(year_text), int(month_text)
