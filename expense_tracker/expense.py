@@ -38,11 +38,11 @@ class Expense:
     @staticmethod
     def _validate_date(date: str) -> str:
         try: 
-            datetime.strptime(date, DATE_FORMAT)
+            parsed_date = datetime.strptime(date, DATE_FORMAT)
         except (TypeError, ValueError):
             raise ValueError('Date must be in YYYY-MM-DD format, e.g. 2026-12-08')
 
-        return date
+        return parsed_date.strftime(DATE_FORMAT)
 
     # JSON can't store a custom object, but store a dictionary
     def to_dict(self) -> Dict[str, float | str]:
